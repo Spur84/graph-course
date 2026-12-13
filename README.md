@@ -111,3 +111,21 @@ int main() {
 - `tests/course.cpp` 检验求解器输出和图论性质，包括反向端点、孤立点、负权、三角形染色和非平面图。测试失败会以非零状态退出。
 
 构建后可单独执行 `ctest --test-dir build -C Release --output-on-failure`。
+
+
+## 从干净环境运行测试
+
+在已安装 Git、CMake 和 C++17 编译器的 Linux 环境中运行以下命令。`run.sh` 自动创建 `build/`、编译并运行 CTest。构建或测试失败时，脚本以非零状态退出。
+
+```sh
+git clone https://github.com/Spur84/graph-course.git
+cd graph-course
+sh run.sh
+```
+
+自定义用例可直接通过标准输入传给已构建的程序。例如以下网络的两条路径容量分别为 4 和 3，期望输出为 7。命令成功时退出码为 0。
+
+```sh
+actual=$(printf '%s\n' '4 4 1 4' '1 2 4' '2 4 4' '1 3 3' '3 4 3' | ./build/graph_demo 11)
+test "$actual" = 7
+```
